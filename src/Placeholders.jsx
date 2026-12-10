@@ -2,7 +2,7 @@ import React from "react";
 
 export function LogiTrackArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 600 420" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 420" fill="none" aria-hidden="true">
       <rect width="600" height="420" rx="20" fill="var(--ink)" />
       <rect x="20" y="20" width="560" height="380" rx="14" fill="var(--ink-soft)" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.5" />
       <rect x="36" y="36" width="120" height="14" rx="7" fill="var(--accent)" />
@@ -46,7 +46,7 @@ export function LogiTrackArt({ className = "" }) {
 
 export function TicTacToeArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 600 420" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 420" fill="none" aria-hidden="true">
       <rect width="600" height="420" rx="20" fill="var(--primary)" />
       <circle cx="480" cy="90" r="140" fill="var(--blue-mid)" />
       <circle cx="110" cy="340" r="130" fill="var(--primary-soft)" />
@@ -74,7 +74,7 @@ export function TicTacToeArt({ className = "" }) {
 
 export function MajdoorHubArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 600 420" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 420" fill="none" aria-hidden="true">
       <rect width="600" height="420" rx="20" fill="var(--accent)" />
       <rect x="24" y="24" width="552" height="372" rx="16" fill="var(--accent-alt)" />
       <rect x="112" y="36" width="176" height="348" rx="28" fill="var(--ink)" />
@@ -108,7 +108,7 @@ export function MajdoorHubArt({ className = "" }) {
 
 export function UiUxArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 420 580" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 420 580" fill="none" aria-hidden="true">
       <rect width="420" height="580" fill="var(--primary)" />
       <rect x="28" y="74" width="364" height="220" rx="16" fill="var(--accent)" />
       <circle cx="96" cy="144" r="36" fill="var(--primary)" />
@@ -129,7 +129,7 @@ export function UiUxArt({ className = "" }) {
 
 export function ReactCodeArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 420 580" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 420 580" fill="none" aria-hidden="true">
       <rect width="420" height="580" fill="var(--ink)" />
       <rect x="26" y="76" width="368" height="260" rx="16" fill="var(--ink-soft)" stroke="var(--accent)" strokeOpacity="0.4" />
       <circle cx="52" cy="100" r="5" fill="var(--primary)" />
@@ -154,7 +154,7 @@ export function ReactCodeArt({ className = "" }) {
 
 export function DataAnalyticsArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 420 580" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 420 580" fill="none" aria-hidden="true">
       <rect width="420" height="580" fill="var(--accent)" />
       <rect x="28" y="84" width="364" height="210" rx="16" fill="var(--accent-pale)" />
       <rect x="60" y="210" width="34" height="56" rx="6" fill="var(--accent-soft)" />
@@ -175,7 +175,7 @@ export function DataAnalyticsArt({ className = "" }) {
 
 export function FullStackArt({ className = "" }) {
   return (
-    <svg className={className} viewBox="0 0 420 580" fill="none" aria-hidden="true">
+    <svg className={className} preserveAspectRatio="xMidYMid slice" viewBox="0 0 420 580" fill="none" aria-hidden="true">
       <rect width="420" height="580" fill="var(--ink)" />
       <rect x="115" y="96" width="190" height="68" rx="14" fill="var(--accent)" />
       <rect x="145" y="122" width="130" height="14" rx="7" fill="var(--ink)" />

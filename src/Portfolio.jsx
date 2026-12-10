@@ -3,18 +3,14 @@ import "./Portfolio.css";
 import PROFILE_IMG from "./assets/My_image.jpeg";
 import RESUME_IMG from "./assets/photo_resume.jpeg";
 import {
-  BackdropArt,
   DataAnalyticsArt,
-  FullStackArt,
   LogiTrackArt,
   MajdoorHubArt,
-  ReactCodeArt,
-  TicTacToeArt,
   UiUxArt,
 } from "./Placeholders";
 import { useInView, usePointerTilt, useReducedMotion, useScrollCssVars } from "./motion";
 
-const RESUME_PDF_URL = `${import.meta.env.BASE_URL}resume.pdf`;
+const SHOT = (f) => `${import.meta.env.BASE_URL}shots/${f}`;
 
 const StarIcon = () => (
   <svg viewBox="0 0 12 12" aria-hidden="true">
@@ -55,6 +51,18 @@ const CursorIcon = () => (
   </svg>
 );
 
+const ChevronLeftIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="15 5 8 12 15 19" />
+  </svg>
+);
+
+const ChevronRightIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="9 5 16 12 9 19" />
+  </svg>
+);
+
 const CodeIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <polyline points="16 18 22 12 16 6" />
@@ -78,35 +86,6 @@ const ChartIcon = () => (
   </svg>
 );
 
-const HeadphonesIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-  </svg>
-);
-
-const MicIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-    <line x1="12" y1="19" x2="12" y2="22" />
-  </svg>
-);
-
-const BookIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-  </svg>
-);
-
-const TerminalIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polyline points="4 17 10 11 4 5" />
-    <line x1="12" y1="19" x2="20" y2="19" />
-  </svg>
-);
-
 const PlayIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <polygon points="6,4 20,12 6,20" />
@@ -124,54 +103,79 @@ const PauseIcon = () => (
    DATA
    ===================================================================== */
 const STRIP_ITEMS = [
-  { title: "Web Design & Systems", Art: UiUxArt, tone: "tone-1" },
-  { title: "UI/UX & Prototyping", Art: UiUxArt, tone: "tone-2" },
-  { title: "React & Next.js", Art: ReactCodeArt, tone: "tone-3" },
-  { title: "Frontend Architecture", Art: LogiTrackArt, tone: "tone-4" },
-  { title: "Full-Stack Systems", Art: FullStackArt, tone: "tone-5" },
-  { title: "Mobile Apps (Expo)", Art: MajdoorHubArt, tone: "tone-6" },
-  { title: "Data Analysis & SQL", Art: DataAnalyticsArt, tone: "tone-7" },
-  { title: "Interactive Experiences", Art: TicTacToeArt, tone: "tone-8" },
-];
-
-const FLOATING_CARDS = [
-  { title: "LogiTrack", tag: "Our work", Art: LogiTrackArt, slot: "fc-1" },
-  { title: "Tic-Tac-Toe", tag: "Our work", Art: TicTacToeArt, slot: "fc-2" },
-  { title: "MajdoorHub", tag: "Our work", Art: MajdoorHubArt, slot: "fc-3" },
-  { title: "UI/UX Craft", tag: "Design", Art: UiUxArt, slot: "fc-4" },
-  { title: "Data Insights", tag: "Analytics", Art: DataAnalyticsArt, slot: "fc-5" },
-  { title: "Full Stack", tag: "Systems", Art: FullStackArt, slot: "fc-6" },
+  { title: "Web Design & Systems", img: "skill-web.jpg", tone: "tone-1" },
+  { title: "Mobile & Cross-Platform", img: "skill-mobile.jpg", tone: "tone-3" },
+  { title: "AI & Vision", img: "skill-ai.jpg", tone: "tone-4" },
+  { title: "Full-Stack Systems", img: "skill-fullstack.jpg", tone: "tone-5" },
+  { title: "Business Websites", img: "skill-business.jpg", tone: "tone-6" },
+  { title: "Interactive Experiences", img: "skill-interactive.jpg", tone: "tone-8" },
 ];
 
 const PROJECTS = [
   {
-    year: "2025",
-    name: "LogiTrack",
-    stack: "HTML • CSS • JavaScript",
-    Art: LogiTrackArt,
+    year: "2026",
+    name: "Pandit Ji in Dubai",
+    stack: "Paid client",
+    img: "work-panditji.jpg",
+    Art: UiUxArt,
+    url: "https://panditjiindubai.com",
     description:
-      "A logistics management and shipment tracking web application built with HTML, CSS, and JavaScript, enabling users to monitor deliveries, track shipment status in real time, and manage transportation data through an interactive dashboard.",
+      "Website for a Vedic puja and astrology service in Dubai. Service pages, an about page, and a booking line so a visitor can call in one tap.",
   },
   {
     year: "2026",
-    name: "Tic-Tac-Toe",
-    stack: "Next.js • CSS",
-    Art: TicTacToeArt,
+    name: "RaviVision",
+    stack: "Live",
+    img: "work-ravi.jpg",
+    Art: LogiTrackArt,
+    url: "https://ravivision.vercel.app",
     description:
-      "An interactive web-based game featuring multiplayer modes and a dynamic, custom-animated background. Crafted with Next.js and CSS for smooth state transitions and responsive gameplay.",
+      "Store website for an electronics and home appliance shop in Kargahar, Bihar. Brand line-up, product cards with prices and offers, and local delivery to one PIN code.",
+  },
+  {
+    year: "2026",
+    name: "Season Planner",
+    stack: "Live",
+    img: "work-seasonplanner.jpg",
+    Art: DataAnalyticsArt,
+    url: "https://agritech-red.vercel.app",
+    description:
+      "Planning app for small farmers in Bihar. One form (crop, land, budget) turns into a buying plan and a week-by-week growing calendar that works offline.",
   },
   {
     year: "2026",
     name: "MajdoorHub",
-    stack: "React Native • Expo",
+    stack: "Live",
+    img: "work-majdoor.jpg",
     Art: MajdoorHubArt,
+    url: "https://nobody-377.github.io/MajdoorHub_ojl/",
     description:
-      "An on-demand service booking mobile application built with React Native (Expo), allowing users to hire verified daily-wage laborers (plumbers, electricians, painters) with location-based mapping.",
+      "Mobile app that connects customers with local plumbers, electricians and carpenters. Separate customer and worker logins, verified profiles, ratings, and job requests in one place.",
+  },
+  {
+    year: "2026",
+    name: "Startup Baithak",
+    stack: "Live",
+    img: "work-baithak.jpg",
+    Art: UiUxArt,
+    url: "https://nobody-377.github.io/startup_baithak",
+    description:
+      "Landing page for a startup pitch show and mentoring community in India. Event listing, pitch applications, paid registration, and the founder story in one page.",
+  },
+  {
+    year: "2026",
+    name: "Logitrack",
+    stack: "Live",
+    img: "work-logitrack.jpg",
+    Art: LogiTrackArt,
+    url: "https://nobody-377.github.io/OrangeSparksProjects/dashboard.html",
+    description:
+      "Shipment dashboard that follows orders across US cities. Search by ID or location, filter by status and date range, and open any consignment to see its route and status.",
   },
 ];
 
-const TILTED_ROW_A = [LogiTrackArt, TicTacToeArt, MajdoorHubArt, UiUxArt, LogiTrackArt, TicTacToeArt];
-const TILTED_ROW_B = [ReactCodeArt, DataAnalyticsArt, FullStackArt, MajdoorHubArt, ReactCodeArt, DataAnalyticsArt];
+const TILTED_ROW_A = ["band-a1.jpg", "band-a2.jpg", "band-a3.jpg", "band-a4.jpg", "band-a5.jpg", "band-a6.jpg"];
+const TILTED_ROW_B = ["band-b1.jpg", "band-b2.jpg", "band-b3.jpg", "band-b4.jpg", "band-b5.jpg", "band-b6.jpg"];
 
 /* =====================================================================
    NAVBAR & AUTO-REEL CONTROLLER
@@ -228,17 +232,7 @@ function Navbar({ isPlaying, onTogglePlay }) {
             <span>{isPlaying ? "Pause" : "Lazy Play"}</span>
           </button>
         </li>
-        <li>
-          <a href={RESUME_PDF_URL} download="Nandini_Patel_Resume.pdf" className="nav-download-btn rim-glow-pill" onClick={() => setMenuOpen(false)}>
-            <span className="nav-download-txt">Download Resume</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </a>
-        </li>
-        <li><a href="#contact" className="nav-cta rim-glow-pill" onClick={() => setMenuOpen(false)}>Get in touch!</a></li>
+        <li><a href="mailto:nandinipatel0307@gmail.com" className="nav-cta rim-glow-pill" onClick={() => setMenuOpen(false)}>Get in touch!</a></li>
       </ul>
     </nav>
   );
@@ -279,8 +273,9 @@ function SceneOpening({ onPlayReel }) {
           <span className="wm-left">Nandini</span>
           <span className="wm-right">Patel</span>
         </div>
-        <p className="opening-subtitle">
-          Frontend Systems &nbsp;•&nbsp; Full-Stack Craft &nbsp;•&nbsp; Data Analysis
+        <p className="opening-hero-line">
+          I build mobile apps, web platforms, and sleek websites.
+          <span>Turning ideas into fast digital experiences that help businesses grow online.</span>
         </p>
         <div className="opening-cta-row">
           <button type="button" className="opening-play-btn rim-glow-pill" onClick={onPlayReel}>
@@ -329,16 +324,10 @@ function SceneWhereIdeas() {
           <div className="tilt-sheen" aria-hidden="true" />
           <div className="ideas-card-media">
             <img src={PROFILE_IMG} alt="Nandini Patel" />
-            <span className="ideas-badge ideas-badge-tl">3rd July 2007</span>
-            <span className="ideas-badge ideas-badge-br">India</span>
+            <span className="ideas-badge ideas-badge-tl">Patna, India</span>
           </div>
           <div className="ideas-card-meta">
             <div className="ideas-card-name">Hello, I&apos;m Nandini !</div>
-            <div className="ideas-card-socials">
-              <span>LI: /nandini-patelunique</span>
-              <span>IG: @nandini</span>
-              <span>GH: /nandini-dev</span>
-            </div>
           </div>
         </div>
 
@@ -353,11 +342,24 @@ function SceneWhereIdeas() {
               </span>
             </span>
           </h2>
-          <p className="ideas-bio reveal-fade reveal-delay-3">
-            I love crafting seamless frontend experiences, working with backend
-            systems, and exploring data. I approach problems in a rational,
-            pragmatic way and build clean, functional solutions.
-          </p>
+          <div className="ideas-bio reveal-fade reveal-delay-3">
+            <p>
+              I&apos;m Nandini &mdash; a developer from Patna, turning ideas into digital experiences.
+            </p>
+            <p>
+              From mobile apps and web platforms to sleek one-page websites, I build products that help small businesses establish their presence, connect with people, and grow online.
+            </p>
+            <p>
+              One of my projects is already live:{" "}
+              <a href="https://panditjiindubai.com" target="_blank" rel="noreferrer">
+                panditjiindubai.com
+              </a>{" "}
+              &mdash; a puja and astrology service based in Dubai. The rest of my work, experiments, and creations live in my portfolio.
+            </p>
+            <p className="ideas-bio-tagline">
+              I build. I create. I bring ideas to life.
+            </p>
+          </div>
           <div className="ideas-actions reveal-fade reveal-delay-4">
             <a
               href="https://www.linkedin.com/in/nandini-patelunique/"
@@ -394,41 +396,38 @@ function SceneStrips() {
       </div>
 
       <div className="vertical-strips-stage">
-        {STRIP_ITEMS.map((item, idx) => {
-          const Art = item.Art;
-          return (
-            <div
-              key={item.title}
-              className={`v-strip ${item.tone} ${idx % 2 === 0 ? "v-strip--from-top" : "v-strip--from-bottom"}`}
-              style={{ "--strip-i": idx }}
-            >
-              <Art className="v-strip-bg" />
-              <div className="v-strip-tint" aria-hidden="true" />
-              <div className="v-strip-title">{item.title}</div>
-            </div>
-          );
-        })}
+        {STRIP_ITEMS.map((item, idx) => (
+          <div
+            key={item.title}
+            className={`v-strip ${item.tone} ${idx % 2 === 0 ? "v-strip--from-top" : "v-strip--from-bottom"}`}
+            style={{ "--strip-i": idx }}
+          >
+            <img className="v-strip-bg v-strip-shot" src={SHOT(item.img)} alt="" loading="lazy" />
+            <div className="v-strip-tint" aria-hidden="true" />
+            <div className="v-strip-title">{item.title}</div>
+          </div>
+        ))}
       </div>
 
       <div className="strips-meta-grid">
         <div className="strips-meta-block">
           <div className="strips-meta-head">Software Tools</div>
-          <div className="sw-icons">
-            <span className="sw-box"><a href="https://code.visualstudio.com/">VS</a></span>
-            <span className="sw-box"><a href="https://github.com/">GH</a></span>
-            <span className="sw-box"><a href="https://www.postman.com/">Po</a></span>
-            <span className="sw-box"><a href="https://vite.dev/">Vi</a></span>
-            <span className="sw-box"><a href="https://www.mysql.com/">My</a></span>
-            <span className="sw-box"><a href="https://www.figma.com/">Fg</a></span>
-            <span className="sw-box"><a href="https://www.netlify.com/">Nt</a></span>
+          <div className="strips-knowledge">
+            <a href="https://git-scm.com/" target="_blank" rel="noreferrer">Git</a> ·{" "}
+            <a href="https://github.com/Nobody-377" target="_blank" rel="noreferrer">GitHub</a> ·{" "}
+            <a href="https://github.com/features/actions" target="_blank" rel="noreferrer">GitHub Actions</a> ·{" "}
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">VS Code</a> ·{" "}
+            <a href="https://vercel.com/" target="_blank" rel="noreferrer">Vercel</a> ·{" "}
+            <a href="https://www.hostinger.com/" target="_blank" rel="noreferrer">Hostinger</a> ·{" "}
+            <a href="https://firebase.google.com/" target="_blank" rel="noreferrer">Firebase</a> ·{" "}
+            <a href="https://expo.dev/" target="_blank" rel="noreferrer">Expo</a>
           </div>
         </div>
 
         <div className="strips-meta-block">
           <div className="strips-meta-head">Knowledge Of</div>
           <div className="strips-knowledge">
-            HTML/CSS &nbsp;•&nbsp; React &nbsp;•&nbsp; Python &nbsp;•&nbsp; React Native &nbsp;•&nbsp;
-            DSA &nbsp;•&nbsp; C++ &nbsp;•&nbsp; Next.js &nbsp;•&nbsp; MySQL &nbsp;•&nbsp; JavaScript &nbsp;•&nbsp; DBMS
+            JavaScript · TypeScript · React · Next.js · React Native · HTML/CSS · Tailwind CSS · Python · FastAPI · PostgreSQL · MongoDB · C++ · DSA
           </div>
         </div>
 
@@ -437,52 +436,7 @@ function SceneStrips() {
           <div className="strips-langs">
             <span><strong>English</strong> Fluent</span>
             <span><strong>Hindi</strong> Fluent</span>
-            <span><strong>Gujarati</strong> Noob</span>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* =====================================================================
-   SCENE 4 (00:09 - 00:11): FLOATING 3D CARDS + CENTRAL SELECTION BOX
-   ===================================================================== */
-function SceneBuiltSelection() {
-  const [ref, isVisible] = useInView({ threshold: 0.18 });
-
-  return (
-    <section
-      ref={ref}
-      className={`scene scene-built ${isVisible ? "is-visible" : ""}`}
-      data-nav-tone="light"
-    >
-      <div className="built-stage">
-        {FLOATING_CARDS.map((card, idx) => {
-          const Art = card.Art;
-          return (
-            <div
-              key={card.title}
-              className={`floating-card ${card.slot}`}
-              style={{ "--fc-i": idx }}
-            >
-              <Art className="fc-art" />
-              <div className="fc-overlay">
-                <span className="fc-tag">{card.tag}</span>
-                <span className="fc-pill">{card.title}</span>
-              </div>
-            </div>
-          );
-        })}
-
-        <div className="built-selection-box">
-          <span className="sel-handle sel-tl" aria-hidden="true" />
-          <span className="sel-handle sel-tr" aria-hidden="true" />
-          <span className="sel-handle sel-bl" aria-hidden="true" />
-          <span className="sel-handle sel-br" aria-hidden="true" />
-          <span className="built-text">
-            Built for impact<span className="built-caret" aria-hidden="true" />
-          </span>
         </div>
       </div>
     </section>
@@ -503,11 +457,11 @@ function SceneTiltedGrid() {
     >
       <div className="tilted-plane">
         <div className="t-grid-row t-grid-row--a">
-          {TILTED_ROW_A.map((Art, i) => (
+          {TILTED_ROW_A.map((file, i) => (
             <div key={`ra-${i}`} className="t-grid-card">
-              <Art className="t-grid-art" />
+              <img className="t-grid-art t-grid-shot" src={SHOT(file)} alt="" loading="lazy" />
               <div className="t-grid-meta">
-                <span>Our work</span>
+                <span>My work</span>
                 <span className="t-grid-pill">Explore</span>
               </div>
             </div>
@@ -515,13 +469,13 @@ function SceneTiltedGrid() {
         </div>
 
         <div className="t-grid-wordband">
-          <span>React &nbsp;•&nbsp; Next.js &nbsp;•&nbsp; React Native &nbsp;•&nbsp; Python &nbsp;•&nbsp; MySQL &nbsp;•&nbsp; React &nbsp;•&nbsp; Next.js &nbsp;•&nbsp;</span>
+          <span>React &nbsp;•&nbsp; JavaScript &nbsp;•&nbsp; Python &nbsp;•&nbsp; MySQL &nbsp;•&nbsp; HTML/CSS &nbsp;•&nbsp; React &nbsp;•&nbsp; JavaScript &nbsp;•&nbsp;</span>
         </div>
 
         <div className="t-grid-row t-grid-row--b">
-          {TILTED_ROW_B.map((Art, i) => (
+          {TILTED_ROW_B.map((file, i) => (
             <div key={`rb-${i}`} className="t-grid-card">
-              <Art className="t-grid-art" />
+              <img className="t-grid-art t-grid-shot" src={SHOT(file)} alt="" loading="lazy" />
               <div className="t-grid-meta">
                 <span>Stack</span>
                 <span className="t-grid-pill">Systems</span>
@@ -541,12 +495,11 @@ function SceneTiltedGrid() {
 function SceneCoreCraft() {
   const [ref, isVisible] = useInView({ threshold: 0.14 });
   const [activePillar, setActivePillar] = useState(0);
-  const expTilt = usePointerTilt(4);
 
   const pillars = [
-    { label: "Frontend", detail: "React, Next.js, JSX & responsive UI/UX", icon: <CodeIcon /> },
+    { label: "Frontend", detail: "React, JavaScript, JSX & responsive UI/UX", icon: <CodeIcon /> },
     { label: "Backend", detail: "MySQL, DBMS, REST APIs & system logic", icon: <LayersIcon /> },
-    { label: "Data", detail: "Python, data analysis & pragmatic decisions", icon: <ChartIcon /> },
+    { label: "Data", detail: "Python, SQL & structured systems", icon: <ChartIcon /> },
   ];
 
   return (
@@ -584,7 +537,7 @@ function SceneCoreCraft() {
           <div className="timeline">
             <div className="tl-item tl-delay-1">
               <span className="tl-star" aria-hidden="true"><StarIcon /></span>
-              <div className="tl-year">2025 - current</div>
+              <div className="tl-year">2025 – 2029</div>
               <div className="tl-place">Quad AI School of Technology</div>
               <div className="tl-field">B.Tech in Computer Science integrated with AI/ML</div>
             </div>
@@ -592,57 +545,14 @@ function SceneCoreCraft() {
               <span className="tl-star" aria-hidden="true"><StarIcon /></span>
               <div className="tl-year">2022 - 2024</div>
               <div className="tl-place">R.P.S School, Nalanda</div>
-              <div className="tl-field">12th (Science, Maths)</div>
+              <div className="tl-field">Class XII (Science, Maths)</div>
             </div>
             <div className="tl-item tl-delay-3">
               <span className="tl-star" aria-hidden="true"><StarIcon /></span>
               <div className="tl-year">2020 - 2022</div>
               <div className="tl-place">R.P.S School, Nalanda</div>
-              <div className="tl-field">10th Standard</div>
+              <div className="tl-field">Class X</div>
             </div>
-          </div>
-        </div>
-
-        <div
-          className="exp-box tilt-surface reveal-scale"
-          onMouseMove={expTilt.onMouseMove}
-          onMouseLeave={expTilt.onMouseLeave}
-        >
-          <div className="tilt-sheen" aria-hidden="true" />
-          <div className="exp-box-title">Experience</div>
-
-          <div className="exp-row exp-delay-1">
-            <div className="exp-yr"><StarIcon /></div>
-            <div>
-              <div className="exp-role">Frontend Developer</div>
-              <div className="exp-sub">Built responsive web applications using React, JSX, and CSS</div>
-              <div className="exp-sub">Created portfolio projects and UI clones to improve development skills</div>
-            </div>
-          </div>
-
-          <div className="exp-row exp-delay-2">
-            <div className="exp-yr"><StarIcon /></div>
-            <div>
-              <div className="exp-role">React Developer</div>
-              <div className="exp-sub">Worked with props, state, and component-based architecture</div>
-              <div className="exp-sub">Developed interactive components and improved UI/UX practices</div>
-            </div>
-          </div>
-
-          <div className="exp-row exp-delay-3">
-            <div className="exp-yr"><StarIcon /></div>
-            <div>
-              <div className="exp-role">Mobile Application Developer</div>
-              <div className="exp-sub">Developed MajdoorHub using React Native and Expo</div>
-              <div className="exp-sub">Implemented profile-based discovery and service matching</div>
-            </div>
-          </div>
-
-          <div className="tag-row">
-            <span className="tag">#Creativity</span>
-            <span className="tag">#Communication</span>
-            <span className="tag">#Detail-oriented</span>
-            <span className="tag">#Adaptability</span>
           </div>
         </div>
       </div>
@@ -656,6 +566,28 @@ function SceneCoreCraft() {
 function SceneShowcaseCollage() {
   const [ref, isVisible] = useInView({ threshold: 0.14 });
   const [activeIdx, setActiveIdx] = useState(0);
+  const railRef = useRef(null);
+  const [railAtStart, setRailAtStart] = useState(true);
+  const [railAtEnd, setRailAtEnd] = useState(false);
+
+  const syncRail = () => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setRailAtStart(rail.scrollLeft <= 4);
+    setRailAtEnd(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    syncRail();
+  }, []);
+
+  const nudgeRail = (dir) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.querySelector(".showcase-card");
+    const step = card ? card.getBoundingClientRect().width + 20 : rail.clientWidth / 3;
+    rail.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   return (
     <section
@@ -668,6 +600,7 @@ function SceneShowcaseCollage() {
         <div className="wow-radial-orb" aria-hidden="true" />
         <p className="wow-eyebrow">Built to make users say</p>
         <h2 className="wow-quote">&ldquo;woww!&rdquo;</h2>
+        <p className="scene-kicker wow-creations">A few of my creations : </p>
       </div>
 
       <div className="showcase-frame">
@@ -675,7 +608,7 @@ function SceneShowcaseCollage() {
           <CursorIcon />
         </div>
 
-        <div className="showcase-collage-grid">
+        <div className="showcase-collage-grid" ref={railRef} onScroll={syncRail}>
           {PROJECTS.map((proj, idx) => {
             const Art = proj.Art;
             return (
@@ -685,7 +618,11 @@ function SceneShowcaseCollage() {
                 onMouseEnter={() => setActiveIdx(idx)}
               >
                 <div className="showcase-card-img">
-                  <Art className="showcase-art" />
+                  {proj.img ? (
+                    <img className="showcase-art showcase-shot" src={SHOT(proj.img)} alt={`${proj.name} website screenshot`} loading="lazy" />
+                  ) : (
+                    <Art className="showcase-art" />
+                  )}
                   <span className="showcase-year-pill">{proj.year}</span>
                 </div>
                 <div className="showcase-card-body">
@@ -694,10 +631,39 @@ function SceneShowcaseCollage() {
                     <span className="showcase-stack-pill">{proj.stack}</span>
                   </div>
                   <p>{proj.description}</p>
+                  <a
+                    className="showcase-card-link"
+                    href={proj.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Visit live site <ArrowUpRightIcon />
+                  </a>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        <div className="showcase-rail-nav">
+          <button
+            type="button"
+            className="showcase-rail-btn"
+            onClick={() => nudgeRail(-1)}
+            disabled={railAtStart}
+            aria-label="Previous projects"
+          >
+            <ChevronLeftIcon />
+          </button>
+          <button
+            type="button"
+            className="showcase-rail-btn"
+            onClick={() => nudgeRail(1)}
+            disabled={railAtEnd}
+            aria-label="Next projects"
+          >
+            <ChevronRightIcon />
+          </button>
         </div>
       </div>
     </section>
@@ -705,15 +671,16 @@ function SceneShowcaseCollage() {
 }
 
 /* =====================================================================
-   SCENE 8 (00:21 - 00:23): GIANT KINETIC TYPOGRAPHY + HOBBIES
+   SCENE 8 (00:24 - 00:30): KINETIC WALL + ORBITAL PORTRAIT + CTA + TYPING PILL
    ===================================================================== */
-function SceneKineticType() {
+function SceneClosingContact() {
   const [ref, isVisible] = useInView({ threshold: 0.14 });
 
   return (
-    <section
+    <footer
       ref={ref}
-      className={`scene scene-kinetic ${isVisible ? "is-visible" : ""}`}
+      className={`scene scene-closing ${isVisible ? "is-visible" : ""}`}
+      id="contact"
       data-nav-tone="light"
     >
       <div className="kinetic-wall" aria-hidden="true">
@@ -731,126 +698,97 @@ function SceneKineticType() {
         </div>
       </div>
 
-      <div className="kinetic-hobbies-card">
-        <div className="kh-title">Hobbies &amp; Interests</div>
-        <div className="hobby-grid">
-          <div className="hobby-item">
-            <div className="hobby-icon-wrap"><HeadphonesIcon /></div>
-            <div className="hobby-lbl">Listening<br />to music</div>
-          </div>
-          <div className="hobby-item">
-            <div className="hobby-icon-wrap"><MicIcon /></div>
-            <div className="hobby-lbl">Singing</div>
-          </div>
-          <div className="hobby-item">
-            <div className="hobby-icon-wrap"><BookIcon /></div>
-            <div className="hobby-lbl">Reading<br />books</div>
-          </div>
-          <div className="hobby-item">
-            <div className="hobby-icon-wrap"><TerminalIcon /></div>
-            <div className="hobby-lbl">Coding</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* =====================================================================
-   SCENE 9 (00:24 - 00:30): BACKDROP + TYPING PILL -> ORBITAL PORTRAIT
-   -> GLOWING RIM PILL CTA
-   ===================================================================== */
-function SceneClosingContact() {
-  const [ref, isVisible] = useInView({ threshold: 0.14 });
-
-  return (
-    <footer
-      ref={ref}
-      className={`scene scene-closing ${isVisible ? "is-visible" : ""}`}
-      id="contact"
-      data-nav-tone="primary"
-    >
-      <div className="closing-backdrop-frame">
-        <BackdropArt className="closing-backdrop-img" />
-        <div className="closing-backdrop-tint" aria-hidden="true" />
-        <div className="closing-typing-pill">
-          <span className="typing-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>Connecting your ideas to the world</span>
-        </div>
+      <div className="closing-typing-pill">
+        <span className="typing-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span>Connecting your ideas to the world</span>
       </div>
 
-      <div className="closing-orbital-wrap">
-        <div className="c-orbit-ring c-orbit-ring-3" aria-hidden="true" />
-        <div className="c-orbit-ring c-orbit-ring-2" aria-hidden="true" />
-        <div className="c-orbit-ring c-orbit-ring-1" aria-hidden="true" />
+      <div className="closing-bottom-row">
+        <div className="closing-orbital-wrap">
+          <div className="c-orbit-ring c-orbit-ring-3" aria-hidden="true" />
+          <div className="c-orbit-ring c-orbit-ring-2" aria-hidden="true" />
+          <div className="c-orbit-ring c-orbit-ring-1" aria-hidden="true" />
 
-        <div className="c-orbit-hub">
-          <img src={RESUME_IMG} alt="Nandini Patel" />
+          <div className="c-orbit-hub">
+            <img src={RESUME_IMG} alt="Nandini Patel" />
+          </div>
+
+          <div className="c-orbit-planets">
+            <a
+              href="https://www.linkedin.com/in/nandini-patelunique/"
+              target="_blank"
+              rel="noreferrer"
+              className="c-node c-node-tl"
+              aria-label="LinkedIn"
+            >
+              <span className="c-node-inner">
+                <span className="c-node-text">in</span>
+                <span className="c-node-dot" aria-hidden="true" />
+              </span>
+            </a>
+
+            <a
+              href="https://github.com/Nobody-377"
+              target="_blank"
+              rel="noreferrer"
+              className="c-node c-node-tr"
+              aria-label="GitHub"
+            >
+              <span className="c-node-inner">
+                <CodeIcon />
+                <span className="c-node-dot" aria-hidden="true" />
+              </span>
+            </a>
+
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&cc=nandinipatel0307@gmail.com"
+              target="_blank"
+              rel="noreferrer"
+              className="c-node c-node-bl"
+              aria-label="Email"
+            >
+              <span className="c-node-inner">
+                <MailIcon />
+                <span className="c-node-dot" aria-hidden="true" />
+              </span>
+            </a>
+
+            <a
+              href="tel:+918809842700"
+              className="c-node c-node-br"
+              aria-label="Phone"
+            >
+              <span className="c-node-inner">
+                <PhoneIcon />
+                <span className="c-node-dot" aria-hidden="true" />
+              </span>
+            </a>
+          </div>
         </div>
 
-        <a
-          href="https://www.linkedin.com/in/nandini-patelunique/"
-          target="_blank"
-          rel="noreferrer"
-          className="c-node c-node-tl"
-          aria-label="LinkedIn"
-        >
-          <span className="c-node-text">in</span>
-          <span className="c-node-dot" aria-hidden="true" />
-        </a>
+        <div className="closing-cta-stage">
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&cc=nandinipatel0307@gmail.com"
+            target="_blank"
+            rel="noreferrer"
+            className="closing-rim-pill rim-glow-pill"
+          >
+            <span className="closing-cta-default">Contact me!</span>
+            <span className="closing-cta-hover">nandinipatel0307@gmail.com</span>
+            <span className="closing-cta-orb" aria-hidden="true">
+              <StarIcon />
+            </span>
+          </a>
 
-        <a
-          href="https://github.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="c-node c-node-tr"
-          aria-label="GitHub"
-        >
-          <CodeIcon />
-          <span className="c-node-dot" aria-hidden="true" />
-        </a>
-
-        <a
-          href="mailto:nandinipatel0307@gmail.com"
-          className="c-node c-node-bl"
-          aria-label="Email"
-        >
-          <MailIcon />
-          <span className="c-node-dot" aria-hidden="true" />
-        </a>
-
-        <a
-          href="tel:8809842700"
-          className="c-node c-node-br"
-          aria-label="Phone"
-        >
-          <PhoneIcon />
-          <span className="c-node-dot" aria-hidden="true" />
-        </a>
-      </div>
-
-      <div className="closing-cta-stage">
-        <a
-          href="mailto:nandinipatel0307@gmail.com"
-          className="closing-rim-pill rim-glow-pill"
-        >
-          <span className="closing-cta-default">Contact me!</span>
-          <span className="closing-cta-hover">nandinipatel0307@gmail.com</span>
-          <span className="closing-cta-orb" aria-hidden="true">
-            <StarIcon />
-          </span>
-        </a>
-
-        <div className="closing-footer-meta">
-          <span><PinIcon /> India</span>
-          <span>•</span>
-          <a href="tel:8809842700">+91 8809842700</a>
-          <span>•</span>
-          <a href={RESUME_PDF_URL} download="Nandini_Patel_Resume.pdf">Download Resume</a>
+          <div className="closing-footer-meta">
+            <span><PinIcon /> India</span>
+            <span>•</span>
+            <a href="tel:+918809842700">+91 8809842700</a>
+          </div>
         </div>
       </div>
     </footer>
@@ -910,11 +848,9 @@ export default function Portfolio() {
       <SceneOpening onPlayReel={() => setIsPlaying(true)} />
       <SceneWhereIdeas />
       <SceneStrips />
-      <SceneBuiltSelection />
       <SceneTiltedGrid />
       <SceneCoreCraft />
       <SceneShowcaseCollage />
-      <SceneKineticType />
       <SceneClosingContact />
     </div>
   );

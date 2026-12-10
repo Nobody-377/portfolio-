@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none">
+  <rect width="1200" height="620" fill="#FF006E"/>
+  <circle cx="600" cy="240" r="240" fill="#D9005D"/>
+  <!-- Flat architectural skyline silhouettes -->
+  <path d="M0 520 L0 390 L65 390 L65 340 L130 340 L130 410 L210 410 L210 300 L290 300 L290 380 L360 380 L360 270 L450 270 L450 360 L540 360 L540 320 L620 320 L620 390 L700 390 L700 280 L785 280 L785 370 L860 370 L860 315 L940 315 L940 385 L1020 385 L1020 330 L1110 330 L1110 400 L1200 400 L1200 520 Z" fill="#B8004F"/>
+  <rect y="500" width="1200" height="120" fill="#181216"/>
+  <circle cx="250" cy="355" r="3" fill="#FFEB55"/>
+  <circle cx="405" cy="312" r="3" fill="#FFEB55"/>
+  <circle cx="742" cy="322" r="3.5" fill="#FFFFFF"/>
+  <circle cx="898" cy="348" r="3" fill="#FFEB55"/>
+  <circle cx="1064" cy="366" r="3" fill="#FFEB55"/>
+</svg>
