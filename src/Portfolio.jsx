@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./Portfolio.css";
 import PROFILE_IMG from "./assets/My_image.jpeg";
-import RESUME_IMG from "./assets/photo_resume.jpeg";
 import {
   DataAnalyticsArt,
   LogiTrackArt,
@@ -714,7 +713,7 @@ function SceneClosingContact() {
           <div className="c-orbit-ring c-orbit-ring-1" aria-hidden="true" />
 
           <div className="c-orbit-hub">
-            <img src={RESUME_IMG} alt="Nandini Patel" />
+            <img src={PROFILE_IMG} alt="Nandini Patel" />
           </div>
 
           <div className="c-orbit-planets">
