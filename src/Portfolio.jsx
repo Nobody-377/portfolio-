@@ -391,7 +391,7 @@ function SceneStrips() {
     >
       <div className="strips-header">
         <span className="scene-kicker">Technical Capabilities</span>
-        <h2 className="strips-title">Full-spectrum engineering &amp; design</h2>
+        <h2 className="strips-title">Concept to Design &amp; Production</h2>
       </div>
 
       <div className="vertical-strips-stage">
